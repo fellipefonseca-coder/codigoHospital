@@ -1,0 +1,23 @@
+CREATE TABLE Paciente (
+    cpf VARCHAR(11) PRIMARY KEY,
+    nome_completo VARCHAR(100) NOT NULL,
+    data_nascimento DATE,
+    telefone VARCHAR(15)
+);
+
+CREATE TABLE Medico (
+    id_medico INT PRIMARY KEY,
+    nome VARCHAR(100) NOT NULL,
+    especialidade VARCHAR(100)
+);
+
+CREATE TABLE Consulta (
+    id_consulta INT PRIMARY KEY,
+    data_consulta DATE,
+    diagnostico TEXT,
+    cpf_paciente VARCHAR(11),
+    id_medico INT,
+
+    FOREIGN KEY (cpf_paciente) REFERENCES Paciente(cpf),
+    FOREIGN KEY (id_medico) REFERENCES Medico(id_medico)
+);
